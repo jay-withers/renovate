@@ -67,6 +67,14 @@
         "lockFileMaintenance"
       ],
       "enabled": false
+    },
+    {
+      "description": "Part of the HashiCorp breach freeze (5 December 2026): the stolen material included a Terraform Registry token, and the registry serves every provider's and module's checksums and signing key, not only HashiCorp's. Until HashiCorp confirms rotation, Terraform provider and module updates (cloudflare, integrations/github, Azure/azapi, Azure Verified Modules) still open PRs but never auto-merge: a person checks each release against its own GitHub tag first. Remove with the rules above.",
+      "matchDatasources": [
+        "terraform-provider",
+        "terraform-module"
+      ],
+      "automerge": false
     }
   ]
 }
