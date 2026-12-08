@@ -1,6 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Terraform / Terragrunt: group providers and modules, except that a minor bump of a 0.x module or provider gets its own PR. HashiCorp releases are frozen while the December 2026 HashiCorp breach is unresolved.",
+  "description": "Terraform / Terragrunt: group providers and modules, except that a minor bump of a 0.x module or provider gets its own PR. HashiCorp releases are frozen while the December 2026 HashiCorp breach is unresolved. Module calls pinned to a git commit SHA with the tag as a comment are moved by a regex manager, both together.",
   "packageRules": [
     {
       "description": "Group patch updates of Terraform providers and modules",
@@ -41,6 +41,14 @@
       "groupName": "terraform (major)"
     },
     {
+      "description": "The terraform manager also extracts a SHA-pinned module and reads the SHA as its version, which matches no tag. The regex manager in customManagers owns these, so the terraform manager's copy is turned off rather than left to report a lookup failure. This is not part of the HashiCorp freeze: keep it. A SHA pin in any other form than the regex reads (no `# vX.Y.Z` comment on the same line, an uppercase SHA, other query parameters) is then never updated, which is why factory's standard-check enforces the exact form.",
+      "matchManagers": [
+        "terraform"
+      ],
+      "matchCurrentValue": "/^[0-9a-f]{40}$/",
+      "enabled": false
+    },
+    {
       "description": "Freeze for the HashiCorp breach of 5 December 2026: attackers took release-signing keys, Artifactory and Terraform Registry tokens and the AWS, Google and Azure providers' build credentials. No HashiCorp update is raised until HashiCorp confirms every credential is rotated (watch for its HCSEC advisory); then remove these rules, and adopt any release published after 5 December 2026 only once its tag, changelog and announcement match. This rule: every hashicorp/* package, whichever datasource finds it: providers (hashicorp/azurerm, hashicorp/google, hashicorp/random, ...), the terraform binary in .terraform-version and Docker, and the hashicorp/setup-terraform action.",
       "matchPackageNames": [
         "hashicorp/**",
@@ -75,6 +83,32 @@
         "terraform-module"
       ],
       "automerge": false
+    },
+    {
+      "description": "SHA-pinned Terraform modules come from GitHub, not the registry, but they are the same Azure Verified Modules, so while the HashiCorp freeze (5 December 2026) lasts their updates open PRs and never auto-merge. No terraform group rule matches the custom.regex manager, so each module is its own PR, which suits 0.x modules whose minors may break the interface. Keep this rule after the freeze too: github-tags dates a lightweight tag by its commit, so a tag pushed today on an older commit would pass automerge.json's 3-day minimumReleaseAge at once. It also adds the terraform label, which default.json gives only the terraform managers.",
+      "matchManagers": [
+        "custom.regex"
+      ],
+      "matchFileNames": [
+        "**/*.tf"
+      ],
+      "automerge": false,
+      "addLabels": [
+        "terraform"
+      ]
+    }
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "A Terraform module pinned to a commit SHA, with its tag as a trailing comment: source = \"git::https://github.com/Azure/terraform-azurerm-avm-res-resources-resourcegroup.git?ref=<40-hex sha>\" # v0.5.0. The terraform manager reads ?ref= as a tag and has no digest support, so on its own it never moves a SHA. This reads the comment as the version and the SHA as its digest, looks both up in the repo's GitHub tags and rewrites both. A //subdir before ?ref= is allowed.",
+      "managerFilePatterns": [
+        "/\\.tf$/"
+      ],
+      "matchStrings": [
+        "source[ \\t]*=[ \\t]*\"git::https://github\\.com/(?<depName>[^/\"]+/[^/\"]+?)(\\.git)?(//[^?\"]*)?\\?ref=(?<currentDigest>[0-9a-f]{40})\"[ \\t]*#[ \\t]*(?<currentValue>v?[0-9][^\\s]*)"
+      ],
+      "datasourceTemplate": "github-tags"
     }
   ]
 }
