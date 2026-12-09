@@ -49,7 +49,7 @@
       "enabled": false
     },
     {
-      "description": "Freeze for the HashiCorp breach of 5 December 2026: attackers took release-signing keys, Artifactory and Terraform Registry tokens and the AWS, Google and Azure providers' build credentials. No HashiCorp update is raised until HashiCorp confirms every credential is rotated (watch for its HCSEC advisory); then remove these rules, and adopt any release published after 5 December 2026 only once its tag, changelog and announcement match. This rule: every hashicorp/* package, whichever datasource finds it: providers (hashicorp/azurerm, hashicorp/google, hashicorp/random, ...), the terraform binary in .terraform-version and Docker, and the hashicorp/setup-terraform action.",
+      "description": "Freeze until HashiCorp confirms every credential is rotated (watch for its HCSEC advisory). The HashiCorp breach of 5 December 2026 took release-signing keys, Artifactory and Terraform Registry tokens and the AWS, Google and Azure providers' build credentials, so no HashiCorp update is raised until then; then remove these rules, and adopt any release published after 5 December 2026 only once its tag, changelog and announcement match. This rule: every hashicorp/* package, whichever datasource finds it: providers (hashicorp/azurerm, hashicorp/google, hashicorp/random, ...), the terraform binary in .terraform-version and Docker, and the hashicorp/setup-terraform action.",
       "matchPackageNames": [
         "hashicorp/**",
         "registry.terraform.io/hashicorp/**"
@@ -57,7 +57,7 @@
       "enabled": false
     },
     {
-      "description": "Freeze for the HashiCorp breach of 5 December 2026: attackers took release-signing keys, Artifactory and Terraform Registry tokens and the AWS, Google and Azure providers' build credentials. No HashiCorp update is raised until HashiCorp confirms every credential is rotated (watch for its HCSEC advisory); then remove these rules, and adopt any release published after 5 December 2026 only once its tag, changelog and announcement match. This rule: the terraform binary in mise.toml. The mise manager may look it up under another packageName, so it is matched by depName.",
+      "description": "Freeze until HashiCorp confirms every credential is rotated (watch for its HCSEC advisory). The HashiCorp breach of 5 December 2026 took release-signing keys, Artifactory and Terraform Registry tokens and the AWS, Google and Azure providers' build credentials, so no HashiCorp update is raised until then; then remove these rules, and adopt any release published after 5 December 2026 only once its tag, changelog and announcement match. This rule: the terraform binary in mise.toml. The mise manager may look it up under another packageName, so it is matched by depName.",
       "matchManagers": [
         "mise"
       ],
@@ -67,7 +67,7 @@
       "enabled": false
     },
     {
-      "description": "Freeze for the HashiCorp breach of 5 December 2026: attackers took release-signing keys, Artifactory and Terraform Registry tokens and the AWS, Google and Azure providers' build credentials. No HashiCorp update is raised until HashiCorp confirms every credential is rotated (watch for its HCSEC advisory); then remove these rules, and adopt any release published after 5 December 2026 only once its tag, changelog and announcement match. This rule: Terraform lock-file maintenance, which re-fetches every provider's checksums from the registry and would replace hashes recorded before the breach.",
+      "description": "Freeze until HashiCorp confirms every credential is rotated (watch for its HCSEC advisory). The HashiCorp breach of 5 December 2026 took release-signing keys, Artifactory and Terraform Registry tokens and the AWS, Google and Azure providers' build credentials, so no HashiCorp update is raised until then; then remove these rules, and adopt any release published after 5 December 2026 only once its tag, changelog and announcement match. This rule: Terraform lock-file maintenance, which re-fetches every provider's checksums from the registry and would replace hashes recorded before the breach.",
       "matchManagers": [
         "terraform"
       ],
