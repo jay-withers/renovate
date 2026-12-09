@@ -44,7 +44,7 @@ Consumers override the shared config by setting options locally after the `exten
 - Keep each preset a standalone, valid Renovate config object with a `$schema` and a `description`.
 - Validate before pushing: `make validate` (or `npx --yes --package renovate -- renovate-config-validator --strict <files>`).
 - Every root-level `*.json` is validated in CI (see below). When you add a new preset file, add a matching row to the README table and the presets list above.
-- A temporary freeze rule (`enabled: false` until something outside is resolved) has a `description` starting "Freeze". repo-agent reports such rules in `terraform.json` every week as `renovate.freeze_in_place` until they are lifted. A permanent `enabled: false` must not start that way.
+- A temporary freeze rule (`enabled: false` until something outside is resolved) has a `description` starting "Freeze until <what lifts it>." repo-agent reports such rules in `terraform.json` every week as `renovate.freeze_in_place` until they are lifted. A permanent `enabled: false` must not start that way.
 - `renovate-config-validator` does **not** resolve remote `extends` over the network, so `default.json`'s self-references (`github>jay-withers/renovate:...`) validate offline.
 
 ## Tools
